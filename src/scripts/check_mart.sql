@@ -1,0 +1,1 @@
+SELECT COUNT(*) FROM project.mart_campaigns;
