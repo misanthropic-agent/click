@@ -20,3 +20,26 @@ roi (revenue - spend) / spend * 100
 + сделал защиту от x / 0
 
 # Отчеты
+
+Все отчеты опираются только на витрину mart_campaigns, метрики пересчитываю агрегатами (sum) по нужной группировке, защита от x / 0 такая же как в витрине
+
+Скрипты лежат в src/scripts/report_*.sql
+
+Топ-5 кампаний по ROI за последние 7 дней
+Период считаю от max(event_date) витрины а не от today(), так как данные исторические, от today() отчет был бы пустой
+group by campaign_id + order by roi desc limit 5
+
+Топ-5 каналов по CPA
+group by channel_id + order by cpa asc limit 5
+cpa пересчитываю как sum(spend) / sum(conversions), а не средний cpa по строкам, иначе дни без конверсий искажали бы результат
+
+Кампании с CTR ниже 1%
+group by campaign_id + having ctr < 1
+По текущим данным отчет пустой, минимальный ctr по кампаниям ~2.7%
+
+Расходы и доходы по дням для кампании
+where campaign_id = N + group by event_date
+
+Затраты vs дневной бюджет
+join витрины со справочником campaigns по campaign_id, бюджет беру через any(daily_budget) так как он одинаковый внутри кампании
+over_budget = spend - daily_budget, отрицательный = уложились в бюджет
