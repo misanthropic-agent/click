@@ -1,42 +1,16 @@
-3.1. Таблица кампаний
-Обязательные поля:
-campaign_id
-campaign_name
-channel_id
-start_date
-end_date
-daily_budget
-target_audience
+# Запуск
 
-3.2. Таблица каналов
-Обязательные поля:
-channel_id
-channel_name
-channel_type
+## Генерация данных
+- generate_data.py
 
-3.3. Сырая таблица рекламных событий
-Обязательные поля:
-event_id
-event_date
-campaign_id
-channel_id
-event_type
-cost
-revenue
-device
-country
 
-3.4. Итоговая витрина кампаний
-Обязательные поля:
-campaign_id
-event_date
-channel_id
-impressions
-clicks
-conversions
-spend
-revenue
-ctr
-cvr
-cpa
-roi
+## Порядок запуска sql скриптов
+
+1. ddl.sql        -- dll таблиц
+2. read_data.sql  -- чтеные данных из csv
+3. build_mart.sql -- построение витрины
+
+    -- проверка витрины check_mart.sql
+## Отчеты по тз
+4. report_5_best_cpa_channels.sql, report_5_best_roi_camps.sql, report_budget_vs_spend.sql, report_daily_camp.sql, report_low_ctr_camps.sql
+

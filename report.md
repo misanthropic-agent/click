@@ -12,10 +12,11 @@
 
 Взял стандарные формулы для метрик
 
-cvr conversions / clicks * 100
+cvr conversions / clicks      * 100
 cpa spend / conversions
-ctr clicks / impressions * 100
+ctr clicks / impressions      * 100
 roi (revenue - spend) / spend * 100
 
 + сделал защиту от x / 0
 
+# Отчеты
