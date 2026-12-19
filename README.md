@@ -14,3 +14,6 @@
 ## Отчеты по тз
 4. report_5_best_cpa_channels.sql, report_5_best_roi_camps.sql, report_budget_vs_spend.sql, report_daily_camp.sql, report_low_ctr_camps.sql
 
+## report.md
+
+Детальный отчет по архитектуре 
