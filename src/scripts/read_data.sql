@@ -24,5 +24,5 @@ INSERT INTO project.events (event_id, event_date, campaign_id, channel_id, event
 SELECT * FROM file(
     'src/data/events.csv',
     'CSVWithNames',
-    'event_id UInt32, event_date Date, campaign_id UInt16, channel_id UInt16, event_type String, cost Decimal(16,2), revenue Decimal(16,2), device String, country String'
+    'event_id UInt32, event_date Date, campaign_id UInt16, channel_id UInt16, event_type LowCardinality(String), cost Decimal(16,2), revenue Decimal(16,2), device LowCardinality(String), country LowCardinality(String)'
 );

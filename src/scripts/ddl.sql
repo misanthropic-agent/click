@@ -27,17 +27,17 @@ CREATE TABLE IF NOT EXISTS project.events (
     event_date   Date,
     campaign_id  UInt16,
     channel_id   UInt16,
-    event_type   String,
+    event_type   LowCardinality(String),
     cost         DECIMAL(16,2),
     revenue      DECIMAL(16,2),
-    device       String,
-    country      String
+    device       LowCardinality(String),
+    country      LowCardinality(String)
 
 )
 ENGINE = MergeTree()
 ORDER BY (campaign_id, channel_id, event_id)
 PARTITION BY toYYYYMM(event_date)
-TTL event_date + INTERVAL 1 YEAR;
+TTL event_date + INTERVAL 3 YEAR;
 
 CREATE TABLE IF NOT EXISTS project.mart_campaigns (
 

@@ -1,3 +1,5 @@
+TRUNCATE TABLE project.mart_campaigns;
+
 INSERT INTO project.mart_campaigns
 WITH base_metrics AS ( 
     SELECT 
@@ -24,6 +26,6 @@ SELECT
     revenue,
     if(impression > 0, (click / impression * 100), 0) as ctr,
     if(click      > 0, (conversion / click * 100), 0) as cvr,
-    if(conversion > 0, (spend / conversion * 100), 0) as cpa,
-    if(spend      > 0, ((revenue - spend) /  100), 0) as  roi
+    if(conversion > 0, (spend / conversion), 0) as cpa,
+    if(spend      > 0, ((revenue - spend) / spend * 100), 0) as  roi
 FROM (SELECT * FROM base_metrics)
